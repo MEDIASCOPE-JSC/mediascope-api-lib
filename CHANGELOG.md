@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.8.4] - 2026-10-29
+Изменения в TV Index API
+
+1. Добавлено создание, получение и удаление переменных сложных фильтров Timeband и Crosstab.
+2. Добавлен параметр для расчета заданий с этими переменными.
+
 ## [1.8.3] - 2026-09-10
 Изменения в Crossweb API
 

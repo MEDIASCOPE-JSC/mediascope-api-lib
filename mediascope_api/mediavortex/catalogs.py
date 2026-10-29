@@ -5,6 +5,7 @@ import json
 import pandas as pd
 from ..core import net
 from ..core import utils
+from ..core import sql
 
 
 class MediaVortexCats:
@@ -64,6 +65,8 @@ class MediaVortexCats:
         'tv-company-holding': '/dictionary/tv/company-holding',
         'tv-company-media-holding': '/dictionary/tv/company-media-holding',
         'tv-thematic': '/dictionary/tv/thematic',
+        'custom-timeband-complex-filter-variable': '/custom-variable/timeband-complex-filter',
+        'custom-crosstab-complex-filter-variable': '/custom-variable/crosstab-complex-filter',
         'custom-respondent-variable': '/custom-variable/respondent',
         'tv-issue-status': '/dictionary/tv/issue-status',
         'tv-area': '/dictionary/tv/area',
@@ -3622,6 +3625,83 @@ class MediaVortexCats:
         return self._get_dict(entity_name='tv-thematic', search_params=search_params,
                               body_params=body_params, offset=offset, limit=limit, use_cache=use_cache,
                               show_header=show_header)
+
+    @staticmethod
+    def _complex_filter_entity(task_type):
+        if task_type not in ('timeband', 'crosstab'):
+            raise ValueError('Сложные фильтры поддерживаются только для timeband и crosstab')
+        return 'custom-{}-complex-filter-variable'.format(task_type)
+
+    def add_custom_complex_filter_variable(self, complex_filter, name, task_type, is_public=True):
+        """
+        Создание переменной сложного фильтра для Timeband или Crosstab.
+
+        Parameters
+        ----------
+        complex_filter : str or dict
+            SQL-подобное выражение с AND/OR и скобками либо FilterNode API
+            (operand, elements, children). В value передается JSON узла.
+        name : str
+            Имя переменной.
+        task_type : str
+            Тип отчета: 'timeband' или 'crosstab'.
+        is_public : bool
+            Доступность.
+
+        Returns
+        -------
+        result : dict
+            Информация о созданной переменной.
+        """
+        entity = self._complex_filter_entity(task_type)
+        if isinstance(complex_filter, str):
+            if not complex_filter.strip():
+                raise ValueError('Сложный фильтр не должен быть пустым')
+            complex_filter = sql.sql_to_json(complex_filter)
+        elif not isinstance(complex_filter, dict):
+            raise TypeError('complex_filter должен быть SQL-строкой или словарем FilterNode')
+        if not complex_filter:
+            raise ValueError('Сложный фильтр не должен быть пустым')
+        data = {
+            'value': json.dumps(complex_filter),
+            'name': name,
+            'isPublic': is_public
+        }
+        return self.msapi_network.send_request('post', self._urls[entity],
+                                               data=json.dumps(data), use_cache=False)
+
+    def get_custom_complex_filter_variable(self, task_type, ids=None, mart_type=None,
+                                           name=None, order_by=None, order_dir=None, offset=0,
+                                           limit=1000, use_cache=False, show_header=True):
+        """
+        Получение переменных сложных фильтров Timeband или Crosstab.
+
+        task_type: 'timeband' или 'crosstab'.
+        ids: str or list of str
+            Идентификатор или список id.
+        name: str
+            Имя переменной.
+        """
+        entity = self._complex_filter_entity(task_type)
+        if isinstance(ids, (list, tuple)):
+            ids = ','.join(str(value) for value in ids)
+        return self._get_dict(
+            entity_name=entity,
+            search_params={'orderBy': order_by, 'orderDir': order_dir,
+                           'ids': ids, 'mart-type': mart_type, 'name': name},
+            body_params={}, offset=offset, limit=limit, use_cache=use_cache,
+            request_type='get', show_header=show_header)
+
+    def delete_custom_complex_filter_variable(self, id_value, task_type):
+        """
+        Удаление переменной сложного фильтра по id.
+
+        task_type должен совпадать с типом, указанным при создании переменной:
+        'timeband' или 'crosstab'.
+        """
+        entity = self._complex_filter_entity(task_type)
+        return self.msapi_network.send_request(
+            'delete', self._urls[entity] + '/{}'.format(id_value), use_cache=False)
 
     def get_custom_respondent_variable(self, ids=None, mart_type=None, name=None,
                                        order_by=None, order_dir=None, offset=0, limit=1000, use_cache=False,

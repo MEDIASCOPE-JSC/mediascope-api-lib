@@ -57,7 +57,8 @@ class MediaVortexTask:
                    custom_company_variable_id=None, custom_respondent_variable_id=None, custom_time_variable_id=None,
                    custom_duplication_time_variable_id=None, custom_duplication_company_variable_id=None,
                    consumption_target_options=None, frequency_dist_conditions=None, sortings=None,
-                   add_city_to_basedemo_from_region=False, add_city_to_targetdemo_from_region=False):
+                   add_city_to_basedemo_from_region=False, add_city_to_targetdemo_from_region=False,
+                   custom_complex_filter_variable_id=None):
         """
         Сформировать задание в JSON формате
 
@@ -184,6 +185,9 @@ class MediaVortexTask:
             Включение режима автоматического добавления целевого демо фильтра по городам на основании
             фильтра по регионам. По умолчанию false
 
+        custom_complex_filter_variable_id : str
+            Id переменной сложного фильтра
+
         Returns
         -------
         text : json
@@ -261,6 +265,9 @@ class MediaVortexTask:
         if custom_respondent_variable_id is not None:
             tsk["customRespondentVariableId"] = custom_respondent_variable_id
 
+        if custom_complex_filter_variable_id is not None:
+            tsk['customComplexFilterVariableId'] = custom_complex_filter_variable_id
+
         if consumption_target_options is not None:
             tsk["consumptionTargetOptions"] = consumption_target_options
 
@@ -315,6 +322,7 @@ class MediaVortexTask:
             'customTimeVariableId': custom_time_variable_id,
             'customDuplicationTimeVariableId': custom_duplication_time_variable_id,
             'customDuplicationCompanyVariableId': custom_duplication_company_variable_id,
+            'customComplexFilterVariableId': custom_complex_filter_variable_id,
             'consumptionTargetOptions': consumption_target_options,
             'frequencyDistConditions': frequency_dist_conditions,
             "sorting": sortings
@@ -332,7 +340,8 @@ class MediaVortexTask:
                             custom_demo_variable_id=None,
                             custom_company_variable_id=None, custom_respondent_variable_id=None,
                             custom_time_variable_id=None,
-                            add_city_to_basedemo_from_region=False, add_city_to_targetdemo_from_region=False):
+                            add_city_to_basedemo_from_region=False, add_city_to_targetdemo_from_region=False,
+                            custom_complex_filter_variable_id=None):
         """
         Сформировать задание для отчета Timeband в JSON формате
 
@@ -418,6 +427,9 @@ class MediaVortexTask:
             Включение режима автоматического добавления целевого демо фильтра по городам на основании
             фильтра по регионам. По умолчанию false
 
+        custom_complex_filter_variable_id : str
+            Id переменной сложного фильтра
+
         Returns
         -------
         text : json
@@ -438,7 +450,8 @@ class MediaVortexTask:
                                custom_respondent_variable_id=custom_respondent_variable_id,
                                custom_time_variable_id=custom_time_variable_id,
                                add_city_to_basedemo_from_region=add_city_to_basedemo_from_region,
-                               add_city_to_targetdemo_from_region=add_city_to_targetdemo_from_region)
+                               add_city_to_targetdemo_from_region=add_city_to_targetdemo_from_region,
+                               custom_complex_filter_variable_id=custom_complex_filter_variable_id)
 
     def build_simple_task(self, task_name='', date_filter=None, weekday_filter=None, daytype_filter=None,
                           company_filter=None, region_filter=None, location_filter=None,
@@ -581,7 +594,8 @@ class MediaVortexTask:
                             reach_conditions=None, custom_demo_variable_id=None, custom_company_variable_id=None,
                             custom_time_variable_id=None, custom_respondent_variable_id=None,
                             frequency_dist_conditions=None,
-                            add_city_to_basedemo_from_region=False, add_city_to_targetdemo_from_region=False):
+                            add_city_to_basedemo_from_region=False, add_city_to_targetdemo_from_region=False,
+                            custom_complex_filter_variable_id=None):
         """
         Сформировать задание для отчета Crosstab в JSON формате
 
@@ -679,6 +693,9 @@ class MediaVortexTask:
             Включение режима автоматического добавления целевого демо фильтра по городам
             на основании фильтра по регионам. По умолчанию false
 
+        custom_complex_filter_variable_id : str
+            Id переменной сложного фильтра
+
         Returns
         -------
         text : json
@@ -702,7 +719,8 @@ class MediaVortexTask:
                                custom_time_variable_id=custom_time_variable_id,
                                frequency_dist_conditions=frequency_dist_conditions,
                                add_city_to_basedemo_from_region=add_city_to_basedemo_from_region,
-                               add_city_to_targetdemo_from_region=add_city_to_targetdemo_from_region)
+                               add_city_to_targetdemo_from_region=add_city_to_targetdemo_from_region,
+                               custom_complex_filter_variable_id=custom_complex_filter_variable_id)
 
     def build_consumption_target_task(self, task_name='', date_filter=None, weekday_filter=None, daytype_filter=None,
                                       company_filter=None, region_filter=None, time_filter=None, location_filter=None,
