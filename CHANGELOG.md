@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.9.0] - 2026-12-22
+Добавление Monitoring API
+
+1. Добавлен модуль для работы с Monitoring API
+
 ## [1.8.4] - 2026-10-29
 Изменения в TV Index API
 
