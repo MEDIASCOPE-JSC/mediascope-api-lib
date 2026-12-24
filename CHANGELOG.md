@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.9.1] - 2026-12-24
+Исправление ошибок в Monitoring API
+
+1. Исправлены названия полей поиска в get_ad и get_media_carrier, удалён дубль get_slogan
+2. Убраны поля qrCodeUrl, descriptionAI и originalPhotoSampleId из get_ad, districtId из get_ad_structure
+
 ## [1.9.0] - 2026-12-22
 Добавление Monitoring API
 

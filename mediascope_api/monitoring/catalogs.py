@@ -239,77 +239,6 @@ class MonitoringCats:
                 self._print_header(data['header'], 0, data['header']['total'])
         return pd.DataFrame(res)
 
-    def get_slogan(self, ids=None, text=None, etext=None, description=None,
-                   order_by='id', order_dir=None, offset=None, limit=None, use_cache=False, show_header=True):
-        """
-        Получить коллекцию слоганов
-
-        Parameters
-        ----------
-        ids : str or list of str
-            Поиск по списку идентификаторов слоганов
-
-        text : str or list of str
-            Поиск по тексту слогана
-
-        etext : str or list of str
-            Поиск по англоязычному тексту слогана
-
-        description : str or list of str
-            Поиск по описанию слогана
-
-        order_by : string, default 'id'
-            Поле, по которому происходит сортировка
-
-        order_dir : string
-            Направление сортировки данных. Возможные значения ASC - по возрастанию и DESC - по убыванию.
-
-        offset : int
-            Смещение от начала набора отобранных данных.
-            Используется в связке с параметром 'limit': в случае использования одного параметра,
-            другой также должен быть задан.
-
-        limit : int
-            Количество записей в возвращаемом наборе данных.
-            Используется в связке с параметром 'offset': в случае использования одного параметра,
-            другой также должен быть задан.
-            Если смещение не требуется, то в 'offset' может быть передан 0.
-
-        use_cache : bool
-            Использовать кэширование: True - да, False - нет
-            Если опция включена (True), метод при первом получении справочника
-            сохраняет его в кэш на локальном диске, а при следующих запросах этого же справочника
-            с такими же параметрами - читает его из кэша, это позволяет существенно ускорить
-            получение данных.
-
-        show_header : bool
-            Вывод информации о количестве загруженных записей. По умолчанию включено (True).
-
-        Returns
-        -------
-        media : DataFrame
-
-            DataFrame с суббрендами
-        """
-
-        search_params = {
-            'orderBy': order_by,
-            'orderDir': order_dir
-        }
-
-        body_params = {
-            "id": ids,
-            "text": text,
-            "etext": etext,
-            "description": description,
-        }
-
-        df_sub = self._get_dict(entity_name='slogan', search_params=search_params, body_params=body_params,
-                                offset=offset, limit=limit, use_cache=use_cache, show_header=show_header)
-
-        return df_sub.reindex(columns=['id', 'text', 'etext', 'description'],fill_value='')
-    
-    
     def get_surface_category(self, ids=None, name=None, ename=None,
                              order_by='id', order_dir=None, offset=None,
                              limit=None, use_cache=False, show_header=True):
@@ -545,16 +474,16 @@ class MonitoringCats:
     # ==================== 2. Реклама и креативы (Ad & Creative) ====================
     
     def get_ad(self, ad_id=None, original_ad_id=None, ad_name=None, ad_ename=None,
-               media_type_id=None, description=None, description_ai=None,
+               media_type_id=None, description=None,
                short_description_ai=None, ad_style_id=None, ad_type_id=None,
                age_restriction_id=None, advertiser_list_id=None,
                product_brand_list_id=None, product_subbrand_list_id=None,
                product_model_list_id=None, product_category_level2_list_id=None,
                product_category_level3_list_id=None, product_category_level4_list_id=None,
                priority0_product_model_list_id=None, priority1_product_model_list_id=None,
-               priority2_product_model_list_id=None, qr_code_url=None,
+               priority2_product_model_list_id=None,
                is_qr_code_exists=None, qr_code_duration=None,
-               first_issue_date=None, duration=None, original_photo_sample_id=None,
+               first_issue_date=None, duration=None,
                is_model_list_complete=None, is_non_standart_placement=None,
                print_standart_design_id=None, web_standart_format=None,
                order_by='adId', order_dir=None, offset=None,
@@ -576,8 +505,6 @@ class MonitoringCats:
             Поиск по идентификатору типа медиа
         description : str or list of str
             Поиск по описанию
-        description_ai : str or list of str
-            Поиск по описанию AI
         short_description_ai : str or list of str
             Поиск по краткому описанию AI
         ad_style_id : str or list of str
@@ -606,8 +533,6 @@ class MonitoringCats:
             Поиск по идентификатору списка моделей продукта приоритет 1
         priority2_product_model_list_id : str or list of str
             Поиск по идентификатору списка моделей продукта приоритет 2
-        qr_code_url : str or list of str
-            Поиск по URL QR-кода
         is_qr_code_exists : str or list of str
             Поиск по наличию QR-кода
         qr_code_duration : str or list of str
@@ -616,8 +541,6 @@ class MonitoringCats:
             Поиск по дате первого выпуска
         duration : str or list of str
             Поиск по длительности
-        original_photo_sample_id : str or list of str
-            Поиск по оригинальному идентификатору образца фото
         is_model_list_complete : str or list of str
             Поиск по полноте списка моделей
         is_non_standart_placement : str or list of str
@@ -646,13 +569,12 @@ class MonitoringCats:
         """
         search_params = {'orderBy': order_by, 'orderDir': order_dir}
         body_params = {
-            "adId": ad_id,
+            "id": ad_id,
             "originalAdId": original_ad_id,
-            "adName": ad_name,
-            "adEName": ad_ename,
+            "name": ad_name,
+            "ename": ad_ename,
             "mediaTypeId": media_type_id,
             "description": description,
-            "descriptionAI": description_ai,
             "shortDescriptionAI": short_description_ai,
             "adStyleId": ad_style_id,
             "adTypeId": ad_type_id,
@@ -667,12 +589,10 @@ class MonitoringCats:
             "priority0ProductModelListId": priority0_product_model_list_id,
             "priority1ProductModelListId": priority1_product_model_list_id,
             "priority2ProductModelListId": priority2_product_model_list_id,
-            "qrCodeUrl": qr_code_url,
             "isQRCodeExists": is_qr_code_exists,
             "qrCodeDuration": qr_code_duration,
             "firstIssueDate": first_issue_date,
             "duration": duration,
-            "originalPhotoSampleId": original_photo_sample_id,
             "isModelListComplete": is_model_list_complete,
             "isNonStandartPlacement": is_non_standart_placement,
             "printStandartDesignId": print_standart_design_id,
@@ -684,15 +604,15 @@ class MonitoringCats:
                             use_cache=use_cache, show_header=show_header)
         return df.reindex(columns=[
             'id', 'originalAdId', 'adName', 'adEName', 'mediaTypeId',
-            'description', 'descriptionAI', 'shortDescriptionAI',
+            'description', 'shortDescriptionAI',
             'adStyleId', 'adTypeId', 'ageRestrictionId',
             'advertiserListId', 'productBrandListId', 'productSubbrandListId',
             'productModelListId', 'productCategoryLevel2ListId',
             'productCategoryLevel3ListId', 'productCategoryLevel4ListId',
             'priority0ProductModelListId', 'priority1ProductModelListId',
-            'priority2ProductModelListId', 'qrCodeUrl', 'isQRCodeExists',
+            'priority2ProductModelListId', 'isQRCodeExists',
             'qrCodeDuration', 'firstIssueDate', 'duration',
-            'originalPhotoSampleId', 'isModelListComplete',
+            'isModelListComplete',
             'isNonStandartPlacement', 'printStandartDesignId', 'webStandartFormat'
         ], fill_value='')
     
@@ -791,7 +711,7 @@ class MonitoringCats:
         return df.reindex(columns=['id', 'name', 'ename', 'description'], fill_value='')
     
     def get_ad_structure(self, ids=None, address_name=None, address_description=None,
-                         region_id=None, district_id=None,
+                         region_id=None,
                          h3_hex_index=None, h3_hex_level=None,
                          order_by='id', order_dir=None, offset=None,
                          limit=None, use_cache=False, show_header=True):
@@ -808,8 +728,6 @@ class MonitoringCats:
             Поиск по описанию адреса
         region_id : str or list of str
             Поиск по идентификатору региона
-        district_id : str or list of str
-            Поиск по идентификатору района
         h3_hex_index : str or list of str
             Поиск по индексу гексагона
         h3_hex_level : str or list of str
@@ -838,7 +756,6 @@ class MonitoringCats:
             "addressName": address_name,
             "addressDescription": address_description,
             "regionId": region_id,
-            "districtId": district_id,
             "h3HexIndex": h3_hex_index,
             "h3HexLevel": h3_hex_level
         }
@@ -848,7 +765,7 @@ class MonitoringCats:
                             use_cache=use_cache, show_header=show_header)
         return df.reindex(columns=[
             'id', 'addressName', 'addressDescription',
-            'regionId', 'districtId', 'h3HexIndex', 'h3HexLevel'
+            'regionId', 'h3HexIndex', 'h3HexLevel'
         ], fill_value='')
     
     def get_ad_slogan(self, ids=None, slogan_id=None, slogan_type=None,
@@ -2004,8 +1921,8 @@ class MonitoringCats:
             "networkId": network_id,
             "subholdingId": subholding_id,
             "holdingId": holding_id,
-            "mediaCarrierName": media_carrier_name,
-            "mediaCarrierEName": media_carrier_ename,
+            "name": media_carrier_name,
+            "ename": media_carrier_ename,
             "mediaCarrierDescription": media_carrier_description,
             "mediaTypeId": media_type_id,
             "mediaCarrierDateFrom": media_carrier_date_from,
@@ -2017,7 +1934,7 @@ class MonitoringCats:
                             use_cache=use_cache, show_header=show_header)
         return df.reindex(columns=[
             'id', 'networkId', 'subholdingId', 'holdingId',
-            'mediaCarrierName', 'mediaCarrierEName', 'mediaCarrierDescription',
+            'name', 'ename', 'mediaCarrierDescription',
             'mediaTypeId', 'mediaCarrierDateFrom', 'mediaCarrierDateTo'
         ], fill_value='')
 
